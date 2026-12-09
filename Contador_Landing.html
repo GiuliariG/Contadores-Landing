@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Contabilidad & Finanzas | Vista Previa UI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Variables dinámicas para el color de acento */
+        :root {
+            --accent-color: #10B981;
+            --accent-hover: #059669;
+            --accent-light: rgba(16, 185, 129, 0.12);
+        }
+        
+        .bg-accent { background-color: var(--accent-color); }
+        .bg-accent:hover { background-color: var(--accent-hover); }
+        .text-accent { color: var(--accent-color); }
+        .border-accent { border-color: var(--accent-color); }
+        .bg-accent-soft { background-color: var(--accent-light); }
+    </style>
+</head>
+<body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-emerald-500/20">
+
+    <!-- ==================== 1. NAVBAR (Glassmorphism) ==================== -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/70 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-accent flex items-center justify-center text-white shadow-sm transition-transform group-hover:scale-105">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                </div>
+                <span id="nav-brand-name" class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+                    Apex Contabilidad
+                </span>
+            </a>
+
+            <!-- Enlaces Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#servicios" class="hover:text-slate-950 dark:hover:text-white transition-colors">Servicios</a>
+                <a href="#planes" class="hover:text-slate-950 dark:hover:text-white transition-colors">Planes</a>
+                <a href="#metodologia" class="hover:text-slate-950 dark:hover:text-white transition-colors">Metodología</a>
+                <a href="#testimonios" class="hover:text-slate-950 dark:hover:text-white transition-colors">Testimonios</a>
+                <a href="#faq" class="hover:text-slate-950 dark:hover:text-white transition-colors">FAQ</a>
+            </nav>
+
+            <!-- CTA Principal -->
+            <div class="flex items-center gap-3">
+                <button onclick="openBookingModal()" class="bg-accent text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition-all flex items-center gap-2">
+                    <span id="nav-cta-text">Agendar Consulta</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden relative">
+        <!-- Decoración sutil de fondo -->
+        <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-slate-100 via-white to-white dark:from-slate-900 dark:via-slate-950 dark:to-slate-950"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Columna Izquierda: Copy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent-soft border border-accent/20 text-accent text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                        <span id="hero-badge">Asesoría Contable & Fiscal de Nueva Generación</span>
+                    </div>
+
+                    <h1 id="hero-title" class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                        Claridad financiera para escalar tu empresa sin estrés fiscal.
+                    </h1>
+
+                    <p id="hero-subtitle" class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+                        Combinamos estrategia tributaria de alto nivel con automatización en la nube. Optimizamos tu carga fiscal de forma 100% legal mientras tienes visibilidad de tus números en tiempo real.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                        <button onclick="openBookingModal()" class="bg-accent text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-slate-900/5 hover:shadow-xl transition-all flex items-center justify-center gap-2">
+                            <span id="hero-cta-primary">Solicitar Diagnóstico Gratuito</span>
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </button>
+                        <a href="#servicios" class="px-6 py-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-center transition-colors">
+                            Explorar Servicios
+                        </a>
+                    </div>
+
+                    <div class="pt-4 flex items-center gap-6 text-xs text-slate-500 dark:text-slate-400 font-medium">
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-accent"></i>
+                            <span>Sin permanencia forzosa</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-accent"></i>
+                            <span>Migración en 48 horas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Dashboard UI Simulado (Estilo Fintech) -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-2xl shadow-slate-900/10">
+                        <!-- Header tarjeta -->
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                            <div>
+                                <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Resumen Ejecutivo</p>
+                                <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mt-0.5">Estado Fiscal & Flujo</h3>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-accent-soft text-accent text-xs font-semibold">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Al día 100%
+                            </span>
+                        </div>
+
+                        <!-- Métricas Grid -->
+                        <div class="grid grid-cols-2 gap-4 my-5">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Ahorro Fiscal Anual</p>
+                                <div class="flex items-baseline gap-2 mt-1">
+                                    <span class="font-display text-2xl font-bold text-slate-900 dark:text-white">+24.8%</span>
+                                    <span class="text-xs font-semibold text-accent">↑ Óptimo</span>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Margen Neto</p>
+                                <div class="flex items-baseline gap-2 mt-1">
+                                    <span class="font-display text-2xl font-bold text-slate-900 dark:text-white">$84,250</span>
+                                    <span class="text-xs font-semibold text-accent">+14%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Gráfico de Barras UI Limpio -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs text-slate-500">
+                                <span>Flujo de Caja Operativo (Últimos 6 meses)</span>
+                                <span class="font-semibold text-slate-700 dark:text-slate-300">Auditado</span>
+                            </div>
+                            <div class="h-32 flex items-end justify-between gap-2.5 pt-4 px-2 bg-slate-50/70 dark:bg-slate-800/40 rounded-xl border border-slate-100 dark:border-slate-800/80 pb-3">
+                                <div class="w-full flex flex-col items-center gap-1.5">
+                                    <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-t-md h-12 transition-all hover:opacity-80"></div>
+                                    <span class="text-[10px] text-slate-400">Jul</span>
+                                </div>
+                                <div class="w-full flex flex-col items-center gap-1.5">
+                                    <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-t-md h-16 transition-all hover:opacity-80"></div>
+                                    <span class="text-[10px] text-slate-400">Ago</span>
+                                </div>
+                                <div class="w-full flex flex-col items-center gap-1.5">
+                                    <div class="w-full bg-slate-300 dark:bg-slate-600 rounded-t-md h-14 transition-all hover:opacity-80"></div>
+                                    <span class="text-[10px] text-slate-400">Sep</span>
+                                </div>
+                                <div class="w-full flex flex-col items-center gap-1.5">
+                                    <div class="w-full bg-slate-300 dark:bg-slate-600 rounded-t-md h-20 transition-all hover:opacity-80"></div>
+                                    <span class="text-[10px] text-slate-400">Oct</span>
+                                </div>
+                                <div class="w-full flex flex-col items-center gap-1.5">
+                                    <div class="w-full bg-accent/70 rounded-t-md h-24 transition-all hover:opacity-80"></div>
+                                    <span class="text-[10px] text-slate-400">Nov</span>
+                                </div>
+                                <div class="w-full flex flex-col items-center gap-1.5">
+                                    <div class="w-full bg-accent rounded-t-md h-28 shadow-sm transition-all"></div>
+                                    <span class="text-[10px] font-bold text-slate-700 dark:text-slate-200">Dic</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer tarjeta -->
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                            <span class="text-slate-500">Próxima declaración mensual</span>
+                            <span class="font-semibold text-slate-900 dark:text-white flex items-center gap-1">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Preparada y conciliada
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. PLANES Y TARIFAS (CON FONDO CONTRASTANTE OSCURO FINTECH) ==================== -->
+    <section id="planes" class="py-24 bg-slate-900 dark:bg-slate-900/90 text-white relative overflow-hidden">
+        <!-- Detalle decorativo de luz ambiental -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-accent opacity-10 blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-accent font-semibold text-sm tracking-wide uppercase">Tarifas Transparentes</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white mt-2">
+                    Planes diseñados para cada etapa de tu empresa
+                </h2>
+                <p class="text-slate-400 mt-3">
+                    Sin honorarios sorpresa ni cargos ocultos. Escala tu plan conforme crece tu operación.
+                </p>
+
+                <!-- Switch Mensual / Anual -->
+                <div class="inline-flex items-center gap-3 mt-7 p-1.5 rounded-full bg-slate-800/90 border border-slate-700/80">
+                    <button type="button" id="btn-monthly" onclick="setBillingCycle('monthly')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-accent text-white transition-all">
+                        Pago Mensual
+                    </button>
+                    <button type="button" id="btn-annual" onclick="setBillingCycle('annual')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-1.5">
+                        Pago Anual <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px]">-15%</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de 3 Planes -->
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- Plan 1: Essential -->
+                <div class="rounded-3xl bg-slate-800/50 border border-slate-700/70 p-8 flex flex-col justify-between hover:border-slate-600 transition-all">
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-white">Plan Essential</h3>
+                        <p class="text-xs text-slate-400 mt-1.5">Para startups tempranas, freelancers y PyMEs en arranque.</p>
+                        
+                        <div class="my-6 pb-6 border-b border-slate-700/70 flex items-baseline gap-1.5">
+                            <span class="font-display text-4xl font-extrabold text-white plan-price" data-monthly="240" data-annual="204">$240</span>
+                            <span class="text-xs text-slate-400">USD / mes</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i>
+                                <span>Contabilidad mensual hasta 100 movimientos</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i>
+                                <span>Cálculo y declaración de impuestos mensuales</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i>
+                                <span>Estados financieros básicos trimestrales</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i>
+                                <span>Soporte vía correo y portal de clientes</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openBookingModal()" class="w-full mt-8 py-3 px-4 rounded-xl border border-slate-600 hover:bg-slate-700/70 text-white font-semibold text-sm transition-colors">
+                        Elegir Essential
+                    </button>
+                </div>
+
+                <!-- Plan 2: Growth (Destacado) -->
+                <div class="rounded-3xl bg-slate-800 border-2 border-accent p-8 flex flex-col justify-between shadow-2xl relative">
+                    <div class="absolute -top-3.5 right-6 px-3 py-1 rounded-full bg-accent text-white text-xs font-bold tracking-wide shadow">
+                        Más Elegido
+                    </div>
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-white">Plan Growth</h3>
+                        <p class="text-xs text-slate-300 mt-1.5">Para empresas en consolidación con equipo y operación activa.</p>
+                        
+                        <div class="my-6 pb-6 border-b border-slate-700 flex items-baseline gap-1.5">
+                            <span class="font-display text-4xl font-extrabold text-white plan-price" data-monthly="450" data-annual="382">$450</span>
+                            <span class="text-xs text-slate-400">USD / mes</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-200">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i>
+                                <span>Contabilidad ilimitada + conciliación semanal</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i>
+                                <span>Gestión de nómina hasta 15 colaboradores</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i>
+                                <span>Planeación fiscal preventiva semestral</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i>
+                                <span>Canal directo por WhatsApp con contador líder</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openBookingModal()" class="w-full mt-8 py-3.5 px-4 rounded-xl bg-accent hover:opacity-95 text-white font-semibold text-sm shadow-lg transition-all">
+                        Comenzar con Growth
+                    </button>
+                </div>
+
+                <!-- Plan 3: Enterprise + CFO -->
+                <div class="rounded-3xl bg-slate-800/50 border border-slate-700/70 p-8 flex flex-col justify-between hover:border-slate-600 transition-all">
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-white">Enterprise + CFO</h3>
+                        <p class="text-xs text-slate-400 mt-1.5">Dirección financiera estratégica y cumplimiento corporativo total.</p>
+                        
+                        <div class="my-6 pb-6 border-b border-slate-700/70 flex items-baseline gap-1.5">
+                            <span class="font-display text-4xl font-extrabold text-white plan-price" data-monthly="890" data-annual="756">$890</span>
+                            <span class="text-xs text-slate-400">USD / mes</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i>
+                                <span>Todo lo incluido en el Plan Growth</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i>
+                                <span>Nómina corporativa hasta 50 empleados</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i>
+                                <span>CFO Fraccional: presupuestos y flujo proyectado</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i>
+                                <span>Preparación de Data Room para inversionistas</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openBookingModal()" class="w-full mt-8 py-3 px-4 rounded-xl border border-slate-600 hover:bg-slate-700/70 text-white font-semibold text-sm transition-colors">
+                        Hablar con un Socio
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. METODOLOGÍA (CON FONDO TINTADO SUTIL) ==================== -->
+    <section id="metodologia" class="py-24 bg-slate-50/90 dark:bg-slate-900/40 border-b border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-accent font-semibold text-sm tracking-wide uppercase">Proceso sin fricción</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">
+                    Cambiar de contador nunca fue tan simple
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 relative">
+                <!-- Línea conectora en desktop -->
+                <div class="hidden md:block absolute top-8 left-[16%] right-[16%] h-0.5 bg-slate-200 dark:bg-slate-800 -z-10"></div>
+
+                <!-- Paso 1 -->
+                <div class="text-center px-4">
+                    <div class="w-16 h-16 rounded-2xl bg-white dark:bg-slate-900 border-2 border-accent text-accent font-display font-bold text-xl flex items-center justify-center mx-auto shadow-sm">
+                        01
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mt-6">Diagnóstico Inicial</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+                        Auditamos tu situación fiscal actual sin costo para detectar contingencias ocultas y oportunidades de ahorro inmediato.
+                    </p>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="text-center px-4">
+                    <div class="w-16 h-16 rounded-2xl bg-white dark:bg-slate-900 border-2 border-accent text-accent font-display font-bold text-xl flex items-center justify-center mx-auto shadow-sm">
+                        02
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mt-6">Migración y Ordenamiento</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+                        Nos encargamos de solicitar la información a tu contador anterior y conectar tus cuentas bancarias en menos de 48 horas.
+                    </p>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="text-center px-4">
+                    <div class="w-16 h-16 rounded-2xl bg-accent text-white font-display font-bold text-xl flex items-center justify-center mx-auto shadow-md">
+                        03
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mt-6">Estrategia Continua</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+                        Recibe reportes ejecutivos mensuales claros y reuniones trimestrales de planeación fiscal para tomar decisiones con certeza.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. TESTIMONIOS ==================== -->
+    <section id="testimonios" class="py-24 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-14">
+                <span class="text-accent font-semibold text-sm tracking-wide uppercase">Casos de Éxito</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">
+                    Lo que dicen los fundadores y directores
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Testimonio 1 -->
+                <div class="p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold mb-4">
+                            -22% en carga tributaria anual
+                        </div>
+                        <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed">
+                            "Antes recibíamos los impuestos el último día sin explicación. Ahora tenemos visibilidad total del flujo de caja cada semana y ahorramos miles de dólares de forma totalmente legal."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center font-display font-bold text-slate-700 dark:text-slate-300">
+                            CM
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900 dark:text-white">Carlos Mendoza</p>
+                            <p class="text-xs text-slate-500">CEO, Veloce Logistics</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold mb-4">
+                            Ronda Seed auditada con éxito
+                        </div>
+                        <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed">
+                            "Ordenaron 2 años de contabilidad atrasada en tres semanas y prepararon nuestro Data Room financiero para cerrar nuestra ronda de inversión sin observaciones."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center font-display font-bold text-slate-700 dark:text-slate-300">
+                            AR
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900 dark:text-white">Andrea Ríos</p>
+                            <p class="text-xs text-slate-500">Co-Fundadora, NovaHealth SaaS</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 3 -->
+                <div class="p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold mb-4">
+                            100% cumplimiento en nómina
+                        </div>
+                        <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed">
+                            "Escalamos de 8 a 45 colaboradores en un año y su equipo absorbió toda la gestión de nómina y seguridad social sin un solo retraso ni multa."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center font-display font-bold text-slate-700 dark:text-slate-300">
+                            JP
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900 dark:text-white">Javier Paredes</p>
+                            <p class="text-xs text-slate-500">Director Operativo, Grupo Kinetik</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. FAQ (ACORDEÓN) ==================== -->
+    <section id="faq" class="py-24">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-accent font-semibold text-sm tracking-wide uppercase">Resolvemos tus dudas</span>
+                <h2 class="font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">
+                    Preguntas Frecuentes
+                </h2>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- Item 1 -->
+                <div class="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-slate-900 dark:text-white bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors">
+                        <span>¿Es complicado cambiarme de mi contador actual con ustedes?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200"></i>
+                    </button>
+                    <div class="hidden px-6 pb-5 pt-1 text-sm text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-900 leading-relaxed">
+                        En absoluto. Nosotros gestionamos todo el proceso de transición. Te entregamos una carta de autorización y coordinamos directamente con tu contador anterior para recibir balanzas, declaraciones y credenciales sin interrumpir tu operación.
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-slate-900 dark:text-white bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors">
+                        <span>¿Cómo garantizan la confidencialidad y seguridad de nuestros datos?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200"></i>
+                    </button>
+                    <div class="hidden px-6 pb-5 pt-1 text-sm text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-900 leading-relaxed">
+                        Firmamos un Acuerdo de Confidencialidad (NDA) estricto antes de revisar cualquier documento. Además, utilizamos bóvedas encriptadas con autenticación de dos factores (2FA) para el resguardo de certificados digitales y accesos bancarios de solo lectura.
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-slate-900 dark:text-white bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors">
+                        <span>¿Qué pasa si tengo dudas urgentes durante el mes?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200"></i>
+                    </button>
+                    <div class="hidden px-6 pb-5 pt-1 text-sm text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-900 leading-relaxed">
+                        Cada cliente cuenta con un canal directo (WhatsApp Business o Slack) con su contador líder asignado, garantizando un tiempo de respuesta menor a 2 horas hábiles.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. FOOTER & CTA FINAL ==================== -->
+    <footer class="bg-slate-950 text-slate-300 pt-20 pb-12 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Banner CTA Final -->
+            <div class="rounded-3xl bg-slate-900 border border-slate-800 p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 mb-16">
+                <div class="max-w-xl text-center lg:text-left">
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                        Toma el control financiero de tu empresa hoy mismo
+                    </h2>
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                        Agenda una sesión de diagnóstico de 30 minutos sin compromiso con uno de nuestros socios fiscales.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                    <button onclick="openBookingModal()" class="bg-accent text-white font-semibold px-6 py-3.5 rounded-xl hover:opacity-95 transition-all text-center">
+                        Agendar Sesión Gratuita
+                    </button>
+                    <a id="footer-whatsapp-btn" href="https://wa.me/1234567890" target="_blank" class="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold flex items-center justify-center gap-2 transition-colors">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-accent"></i>
+                        <span>Escribir por WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Grid Footer -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80 text-sm">
+                <div class="md:col-span-2 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-white">
+                            <i data-lucide="layers" class="w-4 h-4"></i>
+                        </div>
+                        <span id="footer-brand-name" class="font-display font-bold text-lg text-white">Apex Contabilidad</span>
+                    </div>
+                    <p id="footer-slogan" class="text-slate-400 max-w-sm">
+                        Firma moderna de contabilidad estratégica, cumplimiento fiscal y CFO fraccional para empresas en crecimiento.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-white mb-3">Contacto</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li id="footer-email">contacto@apexcontabilidad.com</li>
+                        <li id="footer-phone">+52 (55) 1234-5678</li>
+                        <li id="footer-address">Torre Reforma, Piso 14, CDMX</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-white mb-3">Legal</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Aviso de Privacidad</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Términos de Servicio</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Código de Ética</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© 2026 <span id="copyright-brand">Apex Contabilidad</span>. Todos los derechos reservados.</p>
+                <p>Vista previa interactiva generada para personalización UI.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÓN FLOTANTE DE PERSONALIZACIÓN ==================== -->
+    <button onclick="toggleCustomizer()" class="fixed bottom-5 left-5 z-50 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-full shadow-2xl border border-slate-700 dark:border-slate-200 flex items-center gap-2.5 font-semibold text-sm hover:scale-105 transition-transform">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-accent"></i>
+        <span>Personalizar Página</span>
+    </button>
+
+    <!-- ==================== DRAWER LATERAL (CMS VISUAL EN TIEMPO REAL) ==================== -->
+    <div id="customizer-drawer" class="fixed inset-y-0 left-0 z-50 w-80 sm:w-96 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header Drawer -->
+        <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i data-lucide="palette" class="w-5 h-5 text-accent"></i>
+                <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Personalizador Visual</h3>
+            </div>
+            <button onclick="toggleCustomizer()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Contenido Editable -->
+        <div class="p-5 overflow-y-auto flex-1 space-y-6 text-sm">
+            
+            <!-- 1. Tema Visual -->
+            <div class="space-y-3">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Apariencia y Color</label>
+                
+                <!-- Modo Claro / Oscuro -->
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+                    <span class="font-medium">Modo Oscuro</span>
+                    <button id="dark-mode-toggle" onclick="toggleDarkMode()" class="w-11 h-6 rounded-full bg-slate-300 dark:bg-accent relative transition-colors">
+                        <span id="dark-mode-dot" class="w-4 h-4 rounded-full bg-white absolute top-1 left-1 dark:translate-x-5 transition-transform"></span>
+                    </button>
+                </div>
+
+                <!-- Selector de Acento -->
+                <div>
+                    <span class="block text-xs text-slate-500 mb-2">Color de Acento Principal</span>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button onclick="setAccentColor('#10B981', '#059669', 'rgba(16, 185, 129, 0.12)')" class="h-9 rounded-lg bg-[#10B981] ring-2 ring-offset-2 ring-transparent focus:ring-slate-400 transition-all" title="Esmeralda"></button>
+                        <button onclick="setAccentColor('#2563EB', '#1D4ED8', 'rgba(37, 99, 235, 0.12)')" class="h-9 rounded-lg bg-[#2563EB] ring-2 ring-offset-2 ring-transparent focus:ring-slate-400 transition-all" title="Azul Corporativo"></button>
+                        <button onclick="setAccentColor('#6366F1', '#4F46E5', 'rgba(99, 102, 241, 0.12)')" class="h-9 rounded-lg bg-[#6366F1] ring-2 ring-offset-2 ring-transparent focus:ring-slate-400 transition-all" title="Índigo Fintech"></button>
+                        <button onclick="setAccentColor('#D97706', '#B45309', 'rgba(217, 119, 6, 0.12)')" class="h-9 rounded-lg bg-[#D97706] ring-2 ring-offset-2 ring-transparent focus:ring-slate-400 transition-all" title="Ámbar Ejecutivo"></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Identidad de Marca -->
+            <div class="space-y-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Identidad de la Firma</label>
+                <div>
+                    <label class="block text-xs text-slate-500 mb-1">Nombre de la Firma</label>
+                    <input type="text" id="input-brand" value="Apex Contabilidad" oninput="updateLiveContent()" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-accent">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-500 mb-1">Correo de Contacto</label>
+                    <input type="email" id="input-email" value="contacto@apexcontabilidad.com" oninput="updateLiveContent()" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-accent">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-500 mb-1">Teléfono / WhatsApp</label>
+                    <input type="text" id="input-phone" value="+52 (55) 1234-5678" oninput="updateLiveContent()" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-accent">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-500 mb-1">Dirección Física</label>
+                    <input type="text" id="input-address" value="Torre Reforma, Piso 14, CDMX" oninput="updateLiveContent()" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-accent">
+                </div>
+            </div>
+
+            <!-- 3. Textos Principales del Hero -->
+            <div class="space-y-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Textos Principales (Hero)</label>
+                <div>
+                    <label class="block text-xs text-slate-500 mb-1">Título Principal (H1)</label>
+                    <textarea id="input-hero-title" rows="3" oninput="updateLiveContent()" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-accent">Claridad financiera para escalar tu empresa sin estrés fiscal.</textarea>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-500 mb-1">Subtítulo</label>
+                    <textarea id="input-hero-subtitle" rows="3" oninput="updateLiveContent()" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-accent">Combinamos estrategia tributaria de alto nivel con automatización en la nube. Optimizamos tu carga fiscal de forma 100% legal mientras tienes visibilidad de tus números en tiempo real.</textarea>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-500 mb-1">Texto Botón Principal</label>
+                    <input type="text" id="input-cta" value="Solicitar Diagnóstico Gratuito" oninput="updateLiveContent()" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-accent">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Drawer (Exportar / Reset) -->
+        <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex gap-2">
+            <button onclick="resetCustomizer()" class="flex-1 py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                Restaurar
+            </button>
+            <button onclick="exportConfig()" class="flex-1 py-2 px-3 rounded-xl bg-accent text-white text-xs font-semibold hover:opacity-95 transition-opacity">
+                Exportar JSON
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: DETALLES DE SERVICIO ==================== -->
+    <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-start justify-between">
+                <h3 id="modal-service-title" class="font-display text-xl font-bold text-slate-900 dark:text-white">Título</h3>
+                <button onclick="closeServiceModal()" class="text-slate-400 hover:text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p id="modal-service-desc" class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed"></p>
+            <div class="mt-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Entregables Incluidos:</p>
+                <ul id="modal-service-list" class="space-y-2 text-sm text-slate-700 dark:text-slate-300"></ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-2">
+                <button onclick="closeServiceModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">Cerrar</button>
+                <button onclick="closeServiceModal(); openBookingModal();" class="px-4 py-2 rounded-xl text-sm font-semibold bg-accent text-white">Cotizar Servicio</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: AGENDAR CONSULTA ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Agendar Diagnóstico</h3>
+                    <p class="text-xs text-slate-500 mt-1">Déjanos tus datos y un socio te contactará hoy mismo.</p>
+                </div>
+                <button onclick="closeBookingModal()" class="text-slate-400 hover:text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleBookingSubmit(event)" class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nombre completo</label>
+                    <input type="text" required placeholder="Ej. Laura Gómez" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:border-accent">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Correo corporativo</label>
+                    <input type="email" required placeholder="laura@tuempresa.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:border-accent">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Régimen / Tipo de empresa</label>
+                    <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:border-accent">
+                        <option>Persona Moral / Sociedad (S.A. / S.A.S. / S.R.L.)</option>
+                        <option>Profesionista Independiente / Persona Física</option>
+                        <option>Startup Tecnológica / SaaS</option>
+                        <option>Quiero constituir mi empresa</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-accent text-white font-semibold py-3 rounded-xl shadow-md hover:opacity-95 transition-opacity mt-2">
+                    Confirmar Solicitud
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast de notificación discreto -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700 items-center gap-2">
+        <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+        <span id="toast-msg">Acción completada</span>
+    </div>
+
+    <!-- ==================== LÓGICA INTERACTIVA ==================== -->
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // 1. Lógica del Panel Personalizador (Drawer)
+        function toggleCustomizer() {
+            const drawer = document.getElementById('customizer-drawer');
+            drawer.classList.toggle('-translate-x-full');
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        function setAccentColor(main, hover, light) {
+            document.documentElement.style.setProperty('--accent-color', main);
+            document.documentElement.style.setProperty('--accent-hover', hover);
+            document.documentElement.style.setProperty('--accent-light', light);
+            showToast('Color de acento actualizado');
+        }
+
+        function updateLiveContent() {
+            const brand = document.getElementById('input-brand').value || 'Apex Contabilidad';
+            const email = document.getElementById('input-email').value;
+            const phone = document.getElementById('input-phone').value;
+            const address = document.getElementById('input-address').value;
+            const heroTitle = document.getElementById('input-hero-title').value;
+            const heroSubtitle = document.getElementById('input-hero-subtitle').value;
+            const ctaText = document.getElementById('input-cta').value;
+
+            document.getElementById('nav-brand-name').textContent = brand;
+            document.getElementById('footer-brand-name').textContent = brand;
+            document.getElementById('copyright-brand').textContent = brand;
+            document.getElementById('footer-email').textContent = email;
+            document.getElementById('footer-phone').textContent = phone;
+            document.getElementById('footer-address').textContent = address;
+            document.getElementById('hero-title').textContent = heroTitle;
+            document.getElementById('hero-subtitle').textContent = heroSubtitle;
+            document.getElementById('hero-cta-primary').textContent = ctaText;
+        }
+
+        function resetCustomizer() {
+            document.getElementById('input-brand').value = 'Apex Contabilidad';
+            document.getElementById('input-email').value = 'contacto@apexcontabilidad.com';
+            document.getElementById('input-phone').value = '+52 (55) 1234-5678';
+            document.getElementById('input-address').value = 'Torre Reforma, Piso 14, CDMX';
+            document.getElementById('input-hero-title').value = 'Claridad financiera para escalar tu empresa sin estrés fiscal.';
+            document.getElementById('input-hero-subtitle').value = 'Combinamos estrategia tributaria de alto nivel con automatización en la nube. Optimizamos tu carga fiscal de forma 100% legal mientras tienes visibilidad de tus números en tiempo real.';
+            document.getElementById('input-cta').value = 'Solicitar Diagnóstico Gratuito';
+            setAccentColor('#10B981', '#059669', 'rgba(16, 185, 129, 0.12)');
+            document.documentElement.classList.remove('dark');
+            updateLiveContent();
+            showToast('Valores restaurados por defecto');
+        }
+
+        function exportConfig() {
+            const config = {
+                brand: document.getElementById('input-brand').value,
+                email: document.getElementById('input-email').value,
+                phone: document.getElementById('input-phone').value,
+                address: document.getElementById('input-address').value,
+                heroTitle: document.getElementById('input-hero-title').value,
+                heroSubtitle: document.getElementById('input-hero-subtitle').value,
+                ctaText: document.getElementById('input-cta').value,
+                accentColor: getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim()
+            };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(config, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", "config-firma-contable.json");
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+            showToast('Configuración JSON descargada');
+        }
+
+        // 2. Lógica de Planes y Switch Mensual / Anual
+        function setBillingCycle(cycle) {
+            const btnMonthly = document.getElementById('btn-monthly');
+            const btnAnnual = document.getElementById('btn-annual');
+            const prices = document.querySelectorAll('.plan-price');
+
+            if (cycle === 'monthly') {
+                btnMonthly.classList.add('bg-accent', 'text-white');
+                btnMonthly.classList.remove('text-slate-300');
+                btnAnnual.classList.remove('bg-accent', 'text-white');
+                btnAnnual.classList.add('text-slate-300');
+            } else {
+                btnAnnual.classList.add('bg-accent', 'text-white');
+                btnAnnual.classList.remove('text-slate-300');
+                btnMonthly.classList.remove('bg-accent', 'text-white');
+                btnMonthly.classList.add('text-slate-300');
+            }
+
+            prices.forEach(el => {
+                const value = el.getAttribute(`data-${cycle}`);
+                el.textContent = `$${value}`;
+            });
+        }
+
+        // 3. Lógica Acordeón FAQ
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('svg');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // 4. Lógica Modales
+        function openServiceModal(title, desc, items) {
+            document.getElementById('modal-service-title').textContent = title;
+            document.getElementById('modal-service-desc').textContent = desc;
+            const list = document.getElementById('modal-service-list');
+            list.innerHTML = items.map(item => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>${item}</li>`).join('');
+            const modal = document.getElementById('service-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeServiceModal() {
+            const modal = document.getElementById('service-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            closeBookingModal();
+            showToast('¡Solicitud enviada! Te contactaremos pronto.');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
